@@ -38,6 +38,6 @@ Not applicable. This system is engineered as a headless, containerized batch-and
 * **Trade-Off:** Pure deterministic pattern/state verification trades semantic nuance (e.g., implicit sarcasm) for guaranteed \(O(n)\) speed, deterministic auditability, and zero hallucination risk.
 * **10× Scale Bottleneck & Remediation:** At 1,000,000+ calls/day, single-process in-memory `_seen_call_ids` growth and Python GIL CPU bound regex scanning become bottlenecks. Remediation involves sharding incoming call streams across stateless worker pods via Kafka partitioned by `call_id` and backing idempotency deduplication with a TTL-bounded Redis cluster.
 
-## 8. AI Assistance Audit Log (Mandatory)
+## 8. AI Assistance Audit Log 
 * **AI Tools Utilized:** Google Gemini (architectural decomposition, Pydantic schema design, regex/Luhn rule synthesis, and `pytest` edge-case generation).
 * **Diagnosed AI Bug & Fix:** During initial synthetic dataset generation in `src/benchmark.py`, an operator formatting error corrupted the scenario branching condition (`if scenario < 8:` became malformed syntax), raising a `SyntaxError` at runtime. Additionally, standard regex patterns initially missed spaced-out Aadhaar digits (`4 1 2 3...`). I diagnosed both issues via local execution tracebacks and adversarial unit tests, replacing the fragile comparison with explicit tuple membership (`scenario in (0, 1, 2, 3, 4, 5, 6, 7)`) and adding `_normalize_spaced_digits()` preprocessing prior to PII pattern matching.
