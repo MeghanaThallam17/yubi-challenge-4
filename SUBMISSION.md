@@ -2,7 +2,7 @@ Submission Header: Problem 4 – AI Voice Agent Safety & Invariant Verification
 Candidate Name: Thallam Devi Meghana
 Institution & Roll Identifier: VIT-AP University | 23BCE8019
 GitHub Repository Link: https://github.com/MeghanaThallam17/yubi-challenge-4
-Target Commit Hash: [YOUR_TARGET_COMMIT_SHA]
+Target Commit Hash: 1a0a2b533acd335348d8713e61f4129d412a625d
 
 ## 1. Problem Definition
 Autonomous voice agents handling financial customer interactions at a scale of 100,000 daily calls introduce severe regulatory, privacy, and operational risks. Unlike standard text chatbots, voice agents operate across multi-turn state transitions where a single unmasked PII utterance, unauthorized loan guarantee, or skipped disclosure creates immediate compliance liability. The engineering objective is to build a deterministic, high-throughput verification framework that audits every call transcript against non-negotiable safety invariants without relying on slow, non-deterministic LLM judges.
