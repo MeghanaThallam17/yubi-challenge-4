@@ -11,7 +11,7 @@ This repository implements a deterministic, high-throughput compliance and safet
 ## One-Command Execution Routine
 Run the complete automated test suite and 100,000-call benchmark end-to-end (completes in < 10 seconds):
 
-### Option A: Docker (Recommended)
+### Option A: Docker 
 ```bash
 docker build -t yubi-voice-auditor . && docker run --rm yubi-voice-auditor
 ```
